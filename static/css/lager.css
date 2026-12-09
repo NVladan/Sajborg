@@ -51,54 +51,85 @@ html:has(.lg), body:has(.lg) { overflow-x: clip !important; }
 .lg-search .form-control:not(:placeholder-shown) ~ .lg-kbd { display: none; }
 .lg-zero .form-check-input { margin-top: 0.15rem; }
 
-/* ---------- Raspored ---------- */
+/* ---------- Pozadina: mint zelena dolje lijevo → cerulean plava gore desno ---------- */
+html:has(.lg) {
+    --lg-bg: linear-gradient(to top right, #8fdcbc 0%, #c4eedc 28%, #e4f5f4 50%, #c3e5f6 72%, #86c8ed 100%);
+}
+html[data-bs-theme="dark"]:has(.lg) {
+    --lg-bg: linear-gradient(to top right, #0f3a2d 0%, #0f2423 30%, #0d151c 50%, #0f2436 70%, #0b3a58 100%);
+}
+/* fiksirano za ekran: boje ostaju iste dok se skroluje dugačka kategorija */
+body:has(.lg)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--lg-bg);
+}
+/* ---------- Tekst: ADATA plava (naslovi tamniji, sporedni tekst svjetliji) ---------- */
+.lg, #lg-edit, #lg-add, #lg-sub, #lg-catsheet {
+    --ink:        #0B44AE;
+    --ink-strong: #07338A;
+    --ink-muted:  #3A63B5;
+    --ink-faint:  #4A6BB3;
+    color: var(--ink);
+}
+/* u tamnoj temi ista plava bi bila nečitljiva na tamnoj podlozi: svijetle nijanse plave */
+[data-bs-theme="dark"] .lg, [data-bs-theme="dark"] #lg-edit, [data-bs-theme="dark"] #lg-add,
+[data-bs-theme="dark"] #lg-sub, [data-bs-theme="dark"] #lg-catsheet {
+    --ink:        #B5CBFF;
+    --ink-strong: #DCE6FF;
+    --ink-muted:  #8EA9E6;
+    --ink-faint:  #7590CC;
+}
+/* tekst koji leži direktno na gradijentu: tamniji od uobičajenog sivog, radi kontrasta */
+.lg-head .adm-sub, .lg-markup, .lg-zero .adm-check-label { color: var(--ink); }
+.lg-legend { color: var(--ink) !important; }
+
+/* ---------- Raspored: kategorije su traka iznad sadržaja ---------- */
 .lg-layout {
     display: grid;
-    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     align-items: start;
 }
 
 .lg-cats {
-    position: sticky;
-    top: calc(var(--lg-nav-h) + 0.75rem);
-    max-height: calc(100vh - var(--lg-nav-h) - 1.5rem);
-    overflow-y: auto;
     display: flex;
-    flex-direction: column;
-    gap: 1px;
-    padding: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
+    box-shadow: var(--shadow-sm);
 }
 .lg-cat {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
-    width: 100%;
-    padding: 0.45rem 0.65rem;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--ink-muted);
+    flex: none;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 600;
     text-align: left;
 }
-.lg-cat:hover { background: var(--surface-2); color: var(--ink); }
-.lg-cat.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.lg-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.lg-cat.is-empty { color: var(--ink-faint); }
+.lg-cat:hover { background: var(--surface-2); border-color: var(--ink-faint); color: var(--ink-strong); }
+.lg-cat.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.lg-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lg-cat.is-empty { border-style: dashed; color: var(--ink-muted); }
 .lg-cat-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lg-cat-name i { width: 1.1rem; margin-right: 0.35rem; color: var(--ink-faint); }
-.lg-cat.is-active .lg-cat-name i { color: var(--accent); }
-.lg-cat-count { font-size: 0.78rem; font-weight: 700; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-.lg-cat.is-active .lg-cat-count { color: var(--accent); }
-.lg-cats-sep { margin: 0.35rem 0.5rem; border-color: var(--border); opacity: 1; }
+.lg-cat-name i { margin-right: 0.3rem; color: var(--ink-muted); }
+.lg-cat-count { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.lg-cat.is-active .lg-cat-count,
+.lg-cat.is-active .lg-cat-name i { color: var(--on-accent); }
+.lg-cats-sep { align-self: stretch; width: 1px; height: auto; margin: 0.2rem 0.25rem; border: 0; background: var(--border-strong); opacity: 1; }
 
 .lg-main { min-width: 0; }
 .lg-main > .adm-panel { margin-bottom: 1.25rem; }
@@ -266,19 +297,17 @@ html:has(.lg), body:has(.lg) { overflow-x: clip !important; }
 
 /* ---------- Telefon / tablet ---------- */
 @media (max-width: 991.98px) {
-    .lg-layout { grid-template-columns: minmax(0, 1fr); }
+    /* jedan red koji se pomjera prstom, zalijepljen ispod menija */
     .lg-cats {
         position: sticky;
         top: calc(var(--lg-nav-h) - 20px);
         z-index: 5;
-        flex-direction: row;
+        flex-wrap: nowrap;
         overflow-x: auto;
-        max-height: none;
-        padding: 0.35rem;
+        padding: 0.45rem;
         scrollbar-width: none;
     }
     .lg-cats::-webkit-scrollbar { display: none; }
-    .lg-cat { width: auto; flex: none; }
     .lg-cats-sep { display: none; }
     .lg-value { grid-template-columns: minmax(0, 1fr) 7.5rem; }
     .lg-value-bar { grid-column: 1 / -1; grid-row: 2; }
@@ -369,6 +398,7 @@ body:has(.lg-drawer.show) #cookie-consent-banner, body:has(.lg-drawer.showing) #
     background: var(--accent);
     vertical-align: middle;
 }
+.lg-cat.is-active.has-recent .lg-cat-name::after { background: var(--on-accent); }
 
 /* ---------- Telefon: dorade ---------- */
 .lg-cat-short { display: none; }
@@ -411,20 +441,7 @@ body:has(.lg-drawer.show) #cookie-consent-banner, body:has(.lg-drawer.showing) #
 @media (max-width: 991.98px) {
     /* naslov kategorije ne smije završiti ispod menija + zalijepljene trake kategorija */
     .lg-pane { scroll-margin-top: calc(var(--lg-nav-h) + 2.25rem); }
-    .lg-cats { gap: 0.4rem; padding: 0.45rem; box-shadow: var(--shadow-sm); }
-    .lg-cat {
-        padding: 0.45rem 0.8rem;
-        border: 1px solid var(--border-strong);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink);
-        font-weight: 600;
-    }
-    .lg-cat.is-empty { border-style: dashed; }
-    .lg-cat.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-    .lg-cat.is-active .lg-cat-count,
-    .lg-cat.is-active .lg-cat-name i { color: var(--on-accent); }
-    .lg-cat.is-active.has-recent .lg-cat-name::after { background: var(--on-accent); }
+    .lg-cat { padding: 0.45rem 0.8rem; }
     /* Zalijepljeno lijevo dok se traka pomjera; kartice "nestaju" ispod njega */
     .lg-cats-all {
         position: sticky;
