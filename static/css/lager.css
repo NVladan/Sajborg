@@ -367,11 +367,14 @@ body:has(.lg)::before {
 body:has(.lg-drawer.show) #cookie-consent-banner, body:has(.lg-drawer.showing) #cookie-consent-banner { display: none; }
 
 /* ---------- Nedavno izmijenjeno: vidljivo isticanje ---------- */
-.lg-row.is-recent { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.lg-row.is-recent { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.lg-row.is-recent td { border-top-color: color-mix(in srgb, var(--accent) 18%, var(--border)); }
 .lg-row.is-recent td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
-.lg-row.is-recent:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.lg-row.is-recent.is-zero { background: color-mix(in srgb, var(--adm-cancelled) 12%, transparent); }
+.lg-row.is-recent:hover { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.lg-row.is-recent.is-zero { background: color-mix(in srgb, var(--adm-cancelled) 22%, transparent); }
+.lg-row.is-recent.is-zero td { border-top-color: color-mix(in srgb, var(--adm-cancelled) 20%, var(--border)); }
 .lg-row.is-recent.is-zero td:first-child { box-shadow: inset 4px 0 0 var(--adm-cancelled); }
+.lg-row.is-recent.is-zero:hover { background: color-mix(in srgb, var(--adm-cancelled) 28%, transparent); }
 .lg-row.is-recent.is-zero .lg-name { color: var(--ink-strong); }
 .lg-tag.is-recent { background: var(--accent); color: var(--on-accent); }
 .lg-row.is-zero .lg-tag.is-recent { background: var(--adm-cancelled); color: #fff; }
@@ -380,8 +383,8 @@ body:has(.lg-drawer.show) #cookie-consent-banner, body:has(.lg-drawer.showing) #
 .lg-legend { display: inline-flex; gap: 1rem; color: var(--ink-faint); font-size: 0.83rem; }
 .lg-legend > span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .lg-swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.lg-swatch.is-recent { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
-.lg-swatch.is-sold { background: color-mix(in srgb, var(--adm-cancelled) 18%, transparent); box-shadow: inset 3px 0 0 var(--adm-cancelled); }
+.lg-swatch.is-recent { background: color-mix(in srgb, var(--accent) 28%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.lg-swatch.is-sold { background: color-mix(in srgb, var(--adm-cancelled) 28%, transparent); box-shadow: inset 3px 0 0 var(--adm-cancelled); }
 @media (max-width: 640px) {
     .lg-row.is-recent { box-shadow: inset 4px 0 0 var(--accent); }
     .lg-row.is-recent.is-zero { box-shadow: inset 4px 0 0 var(--adm-cancelled); }

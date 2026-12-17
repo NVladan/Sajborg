@@ -80,7 +80,7 @@ def view_lager():
             'value': sum((p.purchase_price or 0) * (p.stock or 0) for p in in_stock),
         })
 
-    recent = (LagerProduct.query.order_by(LagerProduct.updated_at.desc()).limit(10).all())
+    recent = (LagerProduct.query.order_by(LagerProduct.updated_at.desc()).limit(15).all())
     if is_distributer:
         recent = [p for p in recent if (p.stock or 0) > 0]
 

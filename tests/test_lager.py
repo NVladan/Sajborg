@@ -104,3 +104,20 @@ def test_old_v2_link_redirects_to_lager(admin_client, lager_items):
     response = admin_client.get('/lager/v2?active_tab=CPU')
     assert response.status_code == 302
     assert response.headers['Location'].endswith('/lager/?active_tab=CPU')
+
+
+def test_highlights_last_15_modified_items(admin_client, app):
+    from datetime import datetime, timedelta
+    main = LagerCategory(name='RAM', slug='v2-ram')
+    db.session.add(main)
+    db.session.flush()
+    base = datetime(2026, 1, 1, 12, 0, 0)
+    for i in range(18):
+        db.session.add(LagerProduct(
+            name=f'RAM Kit {i:02d}', stock=1, purchase_price=50, category_id=main.id,
+            updated_at=base + timedelta(minutes=i),
+        ))
+    db.session.commit()
+    html = admin_client.get('/lager/').get_data(as_text=True)
+    assert 'zadnjih 15 dodanih ili izmijenjenih artikala' in html
+    assert html.count('class="lg-row is-recent"') == 15
